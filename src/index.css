@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@keyframes bottle-spin{from{transform:perspective(1000px) rotateY(-360deg)}to{transform:perspective(1000px) rotateY(0)}}
+.bottle-spin{animation:bottle-spin 1.1s cubic-bezier(.22,.7,.25,1)}
+@media (prefers-reduced-motion:reduce){.bottle-spin{animation:none}}
+
+/* Showcase: continuous 3D turn. Two faces, so the label is never mirrored. */
+.spin3d{perspective:1100px}
+.spin3d-inner{display:grid;transform-style:preserve-3d;animation:spin3d 7s linear infinite}
+.spin3d-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.spin3d-back{transform:rotateY(180deg)}
+.spin3d:hover .spin3d-inner{animation-play-state:paused}
+@keyframes spin3d{to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin3d-inner{animation:none}}
+
+/* Sahifa o‘tishlari va tugma mikroanimatsiyalari */
+main{animation:page-in .45s ease backwards}
+@keyframes page-in{from{opacity:0;transform:translateY(10px)}}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{scale:.96}
+button:focus-visible{outline:2px solid #B89B5E;outline-offset:2px}
+.badge-pop{animation:pop .4s ease}
+@keyframes pop{50%{transform:scale(1.5)}}
+
+/* Bosh sahifa: Imagination 3D sahnada */
+.stage{width:min(100%,460px);aspect-ratio:1;perspective:900px;touch-action:pan-y}
+.stage-scene{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+.stage-scene>*{position:absolute}
+.stage-halo{inset:2%;border-radius:50%;background:radial-gradient(circle,rgba(120,200,196,.35),transparent 65%);transform:translateZ(-120px) scale(1.15)}
+.stage-ring{left:17%;top:8%;width:66%;height:66%;border-radius:50%;border:1px solid rgba(184,155,94,.55);transform:translateZ(-70px)}
+.stage-step{border-radius:0 0 50% 50%/0 0 30% 30%;background:linear-gradient(90deg,#bdb7ad,#f4f2ed 34%,#e4e0d8 62%,#aea89e);box-shadow:0 18px 30px -14px rgba(40,30,15,.35)}
+.stage-step::before{content:"";position:absolute;left:0;right:0;height:var(--cap);top:calc(var(--cap)/-2);border-radius:50%;background:linear-gradient(160deg,#fff,#e9e5dd);box-shadow:inset 0 0 0 1px rgba(184,155,94,.7)}
+.stage-step-low{left:6%;right:6%;top:88%;height:9%;--cap:52px}
+.stage-step-top{left:19%;right:19%;top:81%;height:9%;--cap:40px}
+.stage-shadow{left:33%;right:33%;top:79.5%;height:3%;border-radius:50%;background:rgba(30,40,35,.4);filter:blur(7px)}
+.stage-reflect{width:92%;left:4%;top:3%;transform-origin:50% 84.8%;transform:scaleY(-1);opacity:.22;-webkit-mask-image:linear-gradient(transparent 68%,#000 85%);mask-image:linear-gradient(transparent 68%,#000 85%);clip-path:inset(62% 0 15% 0)}
+/* shisha tagi (84.8%) ustki supacha yuzasiga to‘g‘ri keladi: 81% */
+.stage-float{width:92%;left:4%;top:3%;aspect-ratio:1;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite}
+.stage-float>*{position:absolute;inset:0;width:100%;height:100%}
+.stage-float img{filter:drop-shadow(14px 10px 16px rgba(20,60,55,.22)) contrast(1.06) saturate(1.12)}
+.stage-sheen{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 49%,transparent 58%);background-size:300% 100%;-webkit-mask-size:100% 100%;mask-size:100% 100%;animation:sheen 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateZ(45px) rotateY(-16deg)}50%{transform:translateZ(45px) rotateY(16deg)}}
+@keyframes sheen{0%,35%{background-position:100% 0}80%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.stage-float,.stage-sheen{animation:none}.stage-sheen{display:none}.stage-scene{transform:none}}
+
+.no-photo{display:grid;place-content:center;font:400 2rem 'Bodoni Moda',serif;color:#B89B5E}
+
+/* Tungi rejim */
+html.dark{color-scheme:dark;background:#121211}
+.dark body,.dark body>#root>div{background:#121211;color:#ECE9E3}
+.dark [class~="bg-white"]:not(img),.dark [class~="bg-white/95"]{background-color:#181816}
+.dark :is([class~="bg-[#FAFAFA]"],[class~="bg-[#FCFCFB]"],[class~="bg-[#FAF8F2]"],[class~="bg-[#F8F7F4]"],[class~="bg-[#F5F5F5]"]){background-color:#1D1D1A}
+.dark [class~="text-[#111111]"]{color:#ECE9E3}
+.dark :is([class~="text-[#444444]"],[class~="text-[#555555]"],[class~="text-[#666666]"],[class~="text-[#777777]"],[class~="text-[#888888]"]){color:#A8A49C}
+.dark :is([class*="border-[#E"],[class*="border-[#D"],[class*="border-[#F"]){border-color:#33322E}
+.dark [class~="border-[#111111]"]{border-color:#8B877F}
+.dark [class~="bg-[#111111]"]{background-color:#ECE9E3;color:#121211}
+.dark [class~="hover:bg-[#111111]"]:hover{background-color:#ECE9E3;color:#121211}
+.dark :is([class~="hover:bg-[#2A2A2A]"],[class~="hover:bg-[#2B2B2B]"]):hover{background-color:#CFCBC3}
+.dark :is([class~="hover:text-black"],[class~="hover:text-[#111111]"]):hover{color:#fff}
+.dark :is(input,textarea,select){background-color:#181816;color:#ECE9E3}
+.dark .product-photo{background:radial-gradient(closest-side,rgba(236,233,227,.2),transparent);border-radius:8px}
+.dark .spin3d{mix-blend-mode:normal}
+.dark .stage-step{background:linear-gradient(90deg,#171715,#3d3a33 34%,#2b2925 62%,#141412)}
+.dark .stage-step::before{background:linear-gradient(160deg,#4a463e,#2a2824)}
+.dark .stage-shadow{background:rgba(0,0,0,.65)}
+
+.dark :is([class~="bg-[#F8F8F6]"],[class~="bg-[#F9F9F8]"],[class~="bg-[#FAF9F6]"],[class~="bg-[#F2F2F2]"],[class~="bg-[#F5F3EE]"],[class~="bg-[#FFFFFF]"]){background-color:#24231f}
+
+/* Yuklanish ekrani */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:14px;background:#fff;color:#111;font:500 30px 'Bodoni Moda',Didot,serif;letter-spacing:.3em;animation:loader-out .5s 1.1s forwards}
+#loader::after{content:"";width:120px;height:1px;background:#B89B5E;animation:line 1s ease both}
+.dark #loader{background:#121211;color:#ECE9E3}
+@keyframes line{from{transform:scaleX(0)}}
+@keyframes loader-out{to{opacity:0;visibility:hidden}}
